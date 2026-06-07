@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Minh Trung | Digital Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === BIẾN MÀU SẮC & CẤU HÌNH CƠ BẢN === */
+        :root {
+            --primary-navy: #1e3a8a;
+            --bg-white: #ffffff;
+            --bg-light-gray: #f8fafc;
+            --text-dark: #334155;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-white);
+        }
+
+        /* === ĐIỀU HƯỚNG (STICKY HEADER - SCREEN ONLY) === */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-navy);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-navy);
+        }
+
+        /* === CẤU TRÚC CONTAINER === */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-navy);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-navy);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* === TRANG 1: GIỚI THIỆU === */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-content {
+            flex: 6;
+        }
+
+        .about-content h1 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        .about-content h2 {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .about-content ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .about-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            flex: 4;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* === TRANG 2: DỰ ÁN === */
+        .bg-gray {
+            background-color: var(--bg-light-gray);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-decoration: none;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary-navy);
+        }
+
+        .card h3 {
+            color: var(--primary-navy);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .card .click-hint {
+            font-size: 0.8rem;
+            color: var(--primary-navy);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* === TRANG 3: TỔNG KẾT === */
+        .conclusion-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        blockquote {
+            background-color: var(--bg-light-gray);
+            border-left: 5px solid var(--primary-navy);
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+
+        .btn-download {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: var(--transition);
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-download:hover {
+            background-color: #152c6a;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .about-container {
+                flex-direction: column-reverse;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* === XỬ LÝ IN ẤN (TỐI ƯU PDF) === */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background-color: #ffffff;
+                color: #000000;
+            }
+
+            header {
+                position: static;
+                border-bottom: 2px solid var(--primary-navy);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            main {
+                margin-top: 0;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .card {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+                margin-bottom: 1rem;
+            }
+
+            .grid-container {
+                display: block;
+            }
+
+            .click-hint, .btn-download {
+                display: none;
+            }
+
+            .about-image img {
+                box-shadow: none;
+            }
+
+            footer {
+                background-color: #ffffff;
+                color: #000000;
+                border-top: 1px solid #cbd5e1;
+                padding: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">TMT. Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#projects">Dự án thực tế</a></li>
+                <li><a href="#conclusion">Tổng kết</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <div class="about-container">
+                <div class="about-content">
+                    <h1>Xin chào, tôi là Trần Minh Trung.</h1>
+                    <h2>Lớp: CN1, K70I – IT6 | Khoa Công nghệ thông tin, UET-VNU | MSV: 25020422</h2>
+                    <p>Với nền tảng tư duy Toán học và kỹ năng lập trình Python, định hướng của tôi là nghiên cứu và ứng dụng Trí tuệ Nhân tạo (AI) để tối ưu hóa hiệu suất kỹ thuật và giải quyết các bài toán logic phức tạp.</p>
+                    <br>
+                    <p><strong>Mục tiêu của Portfolio:</strong></p>
+                    <ul>
+                        <li><strong>Hệ thống hóa tri thức:</strong> Lưu trữ có tổ chức các kỹ năng công nghệ số.</li>
+                        <li><strong>Trưng bày năng lực:</strong> Thể hiện tư duy phản biện qua 6 dự án thực tập và 1 dự án mã nguồn mở.</li>
+                        <li><strong>Tối ưu hóa quy trình:</strong> Xây dựng không gian làm việc chuẩn mực cho các dự án phần mềm tương lai.</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="8ece58c0-2f0c-4ce5-90fb-cc9fa4784ae2.jpg" alt="Trần Minh Trung">
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="bg-gray">
+            <h2 class="section-title">Dự án thực tế</h2>
+            <div class="grid-container">
+                
+                <a href="Bai1_QuanLyTep_TranMinhTrung.pdf" target="_blank" class="card">
+                    <h3>Bài 1: Kiến trúc và Tổ chức Dữ liệu</h3>
+                    <p>Tiếp cận dưới góc độ quản trị tài nguyên hệ thống, thiết lập cấu trúc thư mục tối ưu cho phiên bản (Version control).</p>
+                    <span class="click-hint">➔ Mở tệp PDF báo cáo</span>
+                </a>
+
+                <a href="Bai2_DanhGiaHocThuat_TranMinhTrung.pdf" target="_blank" class="card">
+                    <h3>Bài 2: Chiến lược Tìm kiếm Học thuật</h3>
+                    <p>Sàng lọc nhiễu dữ liệu khắt khe về mô hình LLMs bằng các toán tử nâng cao và đánh giá độ khả tín tài liệu.</p>
+                    <span class="click-hint">➔ Mở tệp PDF báo cáo</span>
+                </a>
+
+                <a href="Bai3_PromptEngineering_TranMinhTrung.pdf" target="_blank" class="card">
+                    <h3>Bài 3: Kỹ thuật Nhắc (Prompt Engineering)</h3>
+                    <p>Thu hẹp không gian vector của LLM để kiểm soát xác suất đầu ra dựa trên khung tư duy chuyên sâu C.A.R.E.</p>
+                    <span class="click-hint">➔ Mở tệp PDF báo cáo</span>
+                </a>
+
+                <a href="Bai4_HopTacTrucTuyen_TranMinhTrung.pdf" target="_blank" class="card">
+                    <h3>Bài 4: Tối ưu Quy trình Nhóm (Agile)</h3>
+                    <p>Vận hành Team 4 dựa trên các công cụ chuyên biệt trực tuyến, giải quyết triệt để các rủi ro hệ thống công việc.</p>
+                    <span class="click-hint">➔ Mở tệp PDF báo cáo</span>
+                </a>
+
+                <a href="Bai5_AITaoSinh_TranMinhTrung.pdf" target="_blank" class="card">
+                    <h3>Bài 5: Trí tuệ Cộng sinh (Human-in-the-loop)</h3>
+                    <p>Chứng minh định lý AI + Human > AI qua dự án thiết kế Infographic học thuật cấu trúc hình học phức tạp.</p>
+                    <span class="click-hint">➔ Mở tệp PDF báo cáo</span>
+                </a>
+
+                <a href="Bai6_AICoTrachNhiem_TranMinhTrung.pdf" target="_blank" class="card">
+                    <h3>Bài 6: Đạo đức AI & Toàn vẹn Học thuật</h3>
+                    <p>Thiết lập ranh giới nghiêm ngặt giữa hỗ trợ nhận thức hợp lý và hiện tượng lười biếng tư duy trong môi trường số.</p>
+                    <span class="click-hint">➔ Mở tệp PDF báo cáo</span>
+                </a>
+
+                <a href="https://github.com/roapskipper/TEAM4" target="_blank" class="card">
+                    <h3>Dự án: Hệ thống Đấu giá trực tuyến</h3>
+                    <p>Phát triển giải pháp phần mềm đấu giá. Dự án hợp tác nhóm (Team 4) áp dụng quy trình quản lý mã nguồn qua Git và làm việc nhóm Agile.</p>
+                    <span class="click-hint">➔ Mở mã nguồn trên GitHub</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section id="conclusion">
+            <h2 class="section-title">Sự Trưởng Thành Về Kỹ Năng & Tư Duy</h2>
+            <div class="conclusion-container">
+                <blockquote>
+                    "Dự án Digital Portfolio này là cột mốc đánh dấu sự chuyển đổi từ một 'Người sử dụng công cụ thụ động' sang một 'Kỹ sư vận hành hệ thống chủ động'."
+                </blockquote>
+                <p><strong>Kiến thức cốt lõi:</strong> Định hình được cách thức LLMs vận hành, hiểu rõ ranh giới giữa khả năng tổng hợp của máy và yêu cầu độ chính xác logic, toán học của con người.</p>
+                <br>
+                <p><strong>Thách thức & Bài học:</strong> Thách thức lớn nhất là vượt qua "ảo giác AI" và sự cám dỗ để máy móc làm thay. Bài học rút ra: Công cụ càng mạnh, tính kỷ luật và sự sắc bén trong tư duy chuyên môn của kỹ sư càng phải cao.</p>
+                <br>
+                <p><strong>Định hướng:</strong> Các nguyên tắc Agile, thiết kế Prompt và đạo đức học thuật sẽ được áp dụng trực tiếp vào quá trình viết code và nghiên cứu trong 4 năm tới.</p>
+                
+                <div style="text-align: center;">
+                    <a href="TongHop_Portfolio_TranMinhTrung.pdf" target="_blank" class="btn-download">Tải xuống toàn bộ Portfolio (PDF)</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Trần Minh Trung - Lớp CN1, K70I – IT6 | Khoa Công nghệ thông tin, UET-VNU. Thiết kế & Phát triển.</p>
+    </footer>
+
+</body>
+</html>
